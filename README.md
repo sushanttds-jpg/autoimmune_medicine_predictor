@@ -10,9 +10,7 @@ A data analysis and visualization project exploring treatment success rates acro
 - Visualizes drug performance across patient categories
 - Identifies patterns in medicine effectiveness using statistical analysis
 
-## 📊 Output
 
-![Dashboard Screenshot](dashboard.png)
 
 ## 🛠️ Tech Stack
 
