@@ -1,64 +1,64 @@
-# 💊 Autoimmune Medicine Predictor
+# 💊 Autoimmune Mortality by Gender
 
-A data analysis and visualization project exploring treatment success rates across different autoimmune disease drug categories.
+A small pandas exercise that looks at how deaths from autoimmune diseases split between women and men in the US.
 
 > ⚠️ **Disclaimer:** This is an educational data science project. It is not medical advice and must not be used to make treatment decisions.
 
-## 📌 What This Does
+## What it does
 
-- Analyzes treatment success rates for common autoimmune conditions
-- Visualizes drug performance across patient categories
-- Identifies patterns in medicine effectiveness using statistical analysis
+The figures are typed into the scripts (US recorded deaths 1999–2022 and estimated living patients, from CDC WONDER and published epidemiological statistics). Nothing is downloaded.
 
+- **`all_fatal_autoimmune.py`**: groups deaths by disease and works out the female share of deaths.
+- **`visualization.py`**: shows the female/male split of lupus (SLE) deaths.
 
+## Result
 
-## 🛠️ Tech Stack
-
-| Tool | Purpose |
-|------|---------|
-| Python 3.x | Core language |
-| NumPy | Numerical computation |
-| Pandas | Data wrangling |
-| Matplotlib | Visualization |
-
-## 🚀 How to Run
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/sushanttds-jpg/autoimmune_medicine_predictor
-cd autoimmune_medicine_predictor
-
-# 2. Install dependencies
-pip install numpy pandas matplotlib
-
-# 3. Run the analysis
-python main.py
+```
+             Disease  Total_Recorded_Deaths  Female_Deaths  Female_Mortality_Share_Pct
+         Lupus (SLE)                  52430          44569                        85.0
+Rheumatoid Arthritis                 133650         102450                        76.7
+  Systemic Sclerosis                  28400          28400                       100.0
 ```
 
-Running the script reads `data.csv`, performs the analysis, and generates the dashboard visualization.
+About **85% of recorded lupus deaths** in this data are women.
 
-## 📁 Project Structure
+**Known gap:** Systemic Sclerosis shows 100% only because the data has no male row for it yet, so that number shouldn't be read as a finding.
+
+![Terminal output of visualization.py](terminal_output.png)
+
+## How to run
+
+```bash
+git clone https://github.com/sushanttds-jpg/autoimmune_medicine_predictor
+cd autoimmune_medicine_predictor
+pip install -r requirements.txt
+
+python all_fatal_autoimmune.py   # mortality share by disease
+python visualization.py          # lupus female/male split
+```
+
+Both scripts print a table to the terminal.
+
+## Files
 
 ```
 autoimmune_medicine_predictor/
-├── main.py          # Main analysis script
-├── data.csv         # Dataset
-├── dashboard.png    # Output visualization
+├── all_fatal_autoimmune.py   # Female share of deaths per disease
+├── visualization.py          # Lupus deaths split by gender
+├── terminal_output.png       # Screenshot of visualization.py output
+├── requirements.txt
 └── README.md
 ```
 
-## 🔮 Future Improvements
+## Next steps
 
-- Add a machine learning model (e.g., logistic regression or random forest) to predict treatment success
-- Add statistical significance testing between drug categories
-- Build an interactive dashboard with Plotly or Streamlit
-- Add a `requirements.txt` for one-step setup
+- Add the male Systemic Sclerosis figures
+- Turn the tables into charts with Matplotlib
+- Load the data from a CSV with a cited source instead of hard-coding it
+- Try an actual prediction model, as the repo name promises
 
-## 🎓 Context
+## Context
 
-Built as part of my Bachelor of Data Science studies at the School of Mathematical Sciences, Tribhuvan University (SMSTU), to practice the full data workflow: loading, cleaning, analyzing, and visualizing data.
+Built during my Bachelor of Data Science at the School of Mathematical Sciences, Tribhuvan University, to practise the basic data workflow.
 
-## 👤 Author
-
-**Sushant**
-GitHub: [@sushanttds-jpg](https://github.com/sushanttds-jpg)
+**Sushant** · [@sushanttds-jpg](https://github.com/sushanttds-jpg)
