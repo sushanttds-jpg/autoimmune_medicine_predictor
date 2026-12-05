@@ -17,12 +17,13 @@ The figures are typed into the scripts (US recorded deaths 1999–2022 and estim
              Disease  Total_Recorded_Deaths  Female_Deaths  Female_Mortality_Share_Pct
          Lupus (SLE)                  52430          44569                        85.0
 Rheumatoid Arthritis                 133650         102450                        76.7
-  Systemic Sclerosis                  28400          28400                       100.0
+  Systemic Sclerosis                  28400          28400                         N/A
+N/A = no male mortality figure in the dataset, so the female share can't be computed.
 ```
 
 About **85% of recorded lupus deaths** in this data are women.
 
-**Known gap:** Systemic Sclerosis shows 100% only because the data has no male row for it yet, so that number shouldn't be read as a finding.
+**Known gap:** Systemic Sclerosis shows N/A because the data has no male row for it yet. The script prints N/A rather than a misleading 100%.
 
 ![Terminal output of visualization.py](terminal_output.png)
 
