@@ -1,6 +1,6 @@
 import numpy as np
-import matplotlib.pyplot as plt
 import pandas as pd
+
 #data from 1992-2022 i.e lupus mortality ,US epidemiological data
 data ={
     'Disease': ['Lupus (SLE)', 'Lupus (SLE)', 'Endometriosis'],
