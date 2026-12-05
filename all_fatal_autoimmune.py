@@ -1,8 +1,9 @@
 """
-Mortality and Clinical Risk Analysis for Autoimmune Conditions
----------------------------------------------------------------
-Evaluates gender-stratified mortality counts and high-risk age onset patterns
-using CDC WONDER and published epidemiological statistics (1999-2022).
+Female share of recorded US deaths for a few autoimmune diseases.
+
+The figures below are typed in by hand (US deaths 1999-2022, noted from CDC WONDER
+and published statistics). The exact query was not recorded, so treat them as
+approximate until they are re-checked against a saved CDC WONDER export.
 """
 
 
@@ -10,7 +11,7 @@ import pandas as pd
 
 
 def run_mortality_analysis():
-    # CDC epidemiological demographic data
+    # Hand-typed figures (see module docstring)
     data = {
         'Disease': ['Lupus (SLE)', 'Lupus (SLE)', 'Rheumatoid Arthritis', 'Rheumatoid Arthritis', 'Systemic Sclerosis'],
         'Gender': ['Female', 'Male', 'Female', 'Male', 'Female'],
