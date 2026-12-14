@@ -1,25 +1,25 @@
 """
 Female share of recorded US deaths for a few autoimmune diseases.
 
-The figures below are typed in by hand (US deaths 1999-2022, noted from CDC WONDER
+The figures are in deaths.csv. They were typed in by hand (US deaths 1999-2022, noted from CDC WONDER
 and published statistics). The exact query was not recorded, so treat them as
 approximate until they are re-checked against a saved CDC WONDER export.
 """
 
+from pathlib import Path
 
 import pandas as pd
 
+DATA_FILE = Path(__file__).resolve().parent / "deaths.csv"
 
-def run_mortality_analysis():
-    # Hand-typed figures (see module docstring)
-    data = {
-        'Disease': ['Lupus (SLE)', 'Lupus (SLE)', 'Rheumatoid Arthritis', 'Rheumatoid Arthritis', 'Systemic Sclerosis'],
-        'Gender': ['Female', 'Male', 'Female', 'Male', 'Female'],
-        'High_Risk_Age_Onset': ['15-44', '15-44', '30-60', '30-60', '30-50'],
-        'Recorded_Deaths_US_1999_2022': [44569, 7861, 102450, 31200, 28400],
-        'Estimated_Living_US': [1350000, 150000, 1100000, 350000, 75000]
-    }
-    df = pd.DataFrame(data)
+
+def load_deaths(path=DATA_FILE):
+    return pd.read_csv(path)
+
+
+def run_mortality_analysis(df=None):
+    if df is None:
+        df = load_deaths()
 
     # Compute female mortality share by disease
     results = []

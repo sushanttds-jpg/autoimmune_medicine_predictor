@@ -1,0 +1,6 @@
+Disease,Gender,High_Risk_Age_Onset,Recorded_Deaths_US_1999_2022,Estimated_Living_US,Source
+Lupus (SLE),Female,15-44,44569,1350000,hand-typed; not re-checked against CDC WONDER
+Lupus (SLE),Male,15-44,7861,150000,hand-typed; not re-checked against CDC WONDER
+Rheumatoid Arthritis,Female,30-60,102450,1100000,hand-typed; not re-checked against CDC WONDER
+Rheumatoid Arthritis,Male,30-60,31200,350000,hand-typed; not re-checked against CDC WONDER
+Systemic Sclerosis,Female,30-50,28400,75000,hand-typed; not re-checked against CDC WONDER
