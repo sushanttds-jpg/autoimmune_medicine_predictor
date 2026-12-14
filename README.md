@@ -6,10 +6,10 @@ A small pandas exercise that looks at how deaths from autoimmune diseases split 
 
 ## What it does
 
-The figures are typed into the scripts by hand: US recorded deaths 1999–2022 and estimated living patients, noted from CDC WONDER and published statistics. The exact CDC WONDER query wasn't saved, so the numbers are approximate and haven't been re-checked. Nothing is downloaded.
+The figures are in [`deaths.csv`](deaths.csv): US recorded deaths 1999–2022 and estimated living patients, typed in by hand from CDC WONDER and published statistics. The exact CDC WONDER query wasn't saved, so every row's `Source` column says "not re-checked", and the numbers are approximate. Nothing is downloaded.
 
 - **`all_fatal_autoimmune.py`**: groups deaths by disease and works out the female share of deaths.
-- **`visualization.py`**: shows the female/male split of lupus (SLE) deaths.
+- **`visualization.py`**: draws the female and male share of deaths as one bar per disease.
 
 ## Result
 
@@ -21,11 +21,11 @@ Rheumatoid Arthritis                 133650         102450                      
 N/A = no male mortality figure in the dataset, so the female share can't be computed.
 ```
 
-About **85% of recorded lupus deaths** in this data are women.
+![Female and male share of recorded deaths](deaths_by_gender.png)
 
-**Known gap:** Systemic Sclerosis shows N/A because the data has no male row for it yet. The script prints N/A rather than a misleading 100%.
+About **85% of recorded lupus deaths** and **77% of RA deaths** in this data are women. That is a share of deaths, not a death rate: it says nothing about how likely a woman or a man with the disease is to die of it.
 
-![Terminal output of visualization.py](terminal_output.png)
+**Known gap:** Systemic Sclerosis shows N/A (and is left out of the chart) because the data has no male row for it yet. The script prints N/A rather than a misleading 100%.
 
 ## How to run
 
@@ -34,19 +34,20 @@ git clone https://github.com/sushanttds-jpg/autoimmune_medicine_predictor
 cd autoimmune_medicine_predictor
 pip install -r requirements.txt
 
-python all_fatal_autoimmune.py   # mortality share by disease
-python visualization.py          # lupus female/male split
+python all_fatal_autoimmune.py   # mortality share by disease (prints a table)
+python visualization.py          # saves deaths_by_gender.png
+python -m unittest discover tests
 ```
-
-Both scripts print a table to the terminal.
 
 ## Files
 
 ```
 autoimmune_medicine_predictor/
-├── all_fatal_autoimmune.py   # Female share of deaths per disease
-├── visualization.py          # Lupus deaths split by gender
-├── terminal_output.png       # Screenshot of visualization.py output
+├── deaths.csv                # the hand-typed figures, with a Source column
+├── all_fatal_autoimmune.py   # female share of deaths per disease
+├── visualization.py          # chart of the female/male split
+├── deaths_by_gender.png      # the chart
+├── tests/                    # data checks and calculation tests
 ├── requirements.txt
 └── README.md
 ```
@@ -54,7 +55,7 @@ autoimmune_medicine_predictor/
 ## Next steps
 
 - Add the male Systemic Sclerosis figures
-- Turn the tables into charts with Matplotlib
+- Add a death *rate* (deaths per living patient) next to the share, once the living counts are sourced
 - Export the deaths from a saved CDC WONDER query (underlying cause of death, ICD-10 M32 for lupus, M05–M06 for RA, M34 for systemic sclerosis) into a CSV and load that instead of hard-coding
 - Try an actual prediction model, as the repo name promises
 
