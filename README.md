@@ -1,6 +1,10 @@
 # 💊 Autoimmune Mortality by Gender
 
+[![CI](https://github.com/sushanttds-jpg/autoimmune_medicine_predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/sushanttds-jpg/autoimmune_medicine_predictor/actions)
+
 A small pandas exercise that looks at how deaths from autoimmune diseases split between women and men in the US.
+
+> **About the name:** despite "medicine_predictor", nothing here predicts anything yet. It is a descriptive analysis; a model is on the to-do list below.
 
 > ⚠️ **Disclaimer:** This is an educational data science project. It is not medical advice and must not be used to make treatment decisions.
 
@@ -56,8 +60,8 @@ autoimmune_medicine_predictor/
 
 - Add the male Systemic Sclerosis figures
 - Add a death *rate* (deaths per living patient) next to the share, once the living counts are sourced
-- Export the deaths from a saved CDC WONDER query (underlying cause of death, ICD-10 M32 for lupus, M05–M06 for RA, M34 for systemic sclerosis) into a CSV and load that instead of hard-coding
-- Try an actual prediction model, as the repo name promises
+- Export the deaths from a saved CDC WONDER query (underlying cause of death, ICD-10 M32 for lupus, M05–M06 for RA, M34 for systemic sclerosis) and replace the hand-typed rows in `deaths.csv` with it
+- Try an actual prediction model
 
 ## Context
 
