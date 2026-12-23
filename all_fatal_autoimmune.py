@@ -17,11 +17,8 @@ def load_deaths(path=DATA_FILE):
     return pd.read_csv(path)
 
 
-def run_mortality_analysis(df=None):
-    if df is None:
-        df = load_deaths()
-
-    # Compute female mortality share by disease
+def female_share_by_disease(df):
+    """One row per disease: total deaths, female deaths and the female share (%)."""
     results = []
     for disease, group in df.groupby('Disease'):
         total_deaths = group['Recorded_Deaths_US_1999_2022'].sum()
@@ -39,12 +36,15 @@ def run_mortality_analysis(df=None):
             'Female_Mortality_Share_Pct': female_share
         })
 
-    summary_df = pd.DataFrame(results)
+    return pd.DataFrame(results)
+
+
+def main():
+    summary_df = female_share_by_disease(load_deaths())
     print("\n--- AUTOIMMUNE MORTALITY & GENDER DISPARITY SUMMARY ---")
     print(summary_df.to_string(index=False, na_rep='N/A'))
     print("N/A = no male mortality figure in the dataset, so the female share can't be computed.")
-    return summary_df
 
 
 if __name__ == '__main__':
-    run_mortality_analysis()
+    main()

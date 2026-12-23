@@ -42,16 +42,16 @@ class TestDataFile(unittest.TestCase):
 
 class TestFemaleShare(unittest.TestCase):
     def test_share_when_both_sexes_are_present(self):
-        out = analysis.run_mortality_analysis(two_sexes()).set_index("Disease")
+        out = analysis.female_share_by_disease(two_sexes()).set_index("Disease")
         self.assertEqual(out.loc["X", "Female_Mortality_Share_Pct"], 75.0)
         self.assertEqual(out.loc["X", "Total_Recorded_Deaths"], 100)
 
     def test_one_sex_only_gives_nan_not_a_fake_100(self):
-        out = analysis.run_mortality_analysis(two_sexes()).set_index("Disease")
+        out = analysis.female_share_by_disease(two_sexes()).set_index("Disease")
         self.assertTrue(math.isnan(out.loc["Y", "Female_Mortality_Share_Pct"]))
 
     def test_real_data_values(self):
-        out = analysis.run_mortality_analysis().set_index("Disease")
+        out = analysis.female_share_by_disease(analysis.load_deaths()).set_index("Disease")
         self.assertEqual(out.loc["Lupus (SLE)", "Female_Mortality_Share_Pct"], 85.0)
         self.assertEqual(out.loc["Rheumatoid Arthritis", "Female_Mortality_Share_Pct"], 76.7)
 
